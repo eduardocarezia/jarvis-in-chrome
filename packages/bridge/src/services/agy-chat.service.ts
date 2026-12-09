@@ -3,7 +3,7 @@ import crypto from "node:crypto";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { ChatMessageRequest, PageSnapshot } from "@antigravity-chrome/shared";
+import type { ChatMessageRequest, PageSnapshot } from "@jarvis-chrome/shared";
 import type { ChromeHubService } from "./chrome-hub.service.js";
 
 export interface ModelOption {
@@ -125,8 +125,8 @@ export class AgyChatService {
 
   private async buildPromptWithChromeContext(req: ChatMessageRequest): Promise<string> {
     const sections: string[] = [
-      "Você está rodando dentro da extensão 'Antigravity in Chrome' (Side Panel do Google Chrome real do usuário).",
-      "Quando precisar inspecionar ou agir no navegador do usuário, use as ferramentas MCP do servidor `antigravity-chrome` (chrome_list_tabs, chrome_read_page, chrome_click, chrome_type, chrome_navigate, chrome_screenshot, chrome_get_console_logs, chrome_get_network_requests, etc.).",
+      "Você está rodando dentro da extensão 'Jarvis in Chrome' (Side Panel do Google Chrome real do usuário).",
+      "Quando precisar inspecionar ou agir no navegador do usuário, use as ferramentas MCP do servidor `jarvis-chrome` (chrome_list_tabs, chrome_read_page, chrome_click, chrome_type, chrome_navigate, chrome_screenshot, chrome_get_console_logs, chrome_get_network_requests, etc.).",
       "Responda de forma clara, direta e no mesmo idioma do usuário.",
     ];
 

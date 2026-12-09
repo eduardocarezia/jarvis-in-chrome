@@ -4,7 +4,7 @@ import type {
   MediaItem,
   PageSnapshot,
   TabInfo,
-} from "@antigravity-chrome/shared";
+} from "@jarvis-chrome/shared";
 import type { CdpDebuggerManager } from "./cdp-debugger.js";
 import type { MediaSniffer } from "./media-sniffer.js";
 
@@ -64,7 +64,7 @@ export class TabController {
         void this.sendOverlayMessage(
           tabId,
           {
-            type: "agy_overlay",
+            type: "jarvis_overlay",
             active: true,
             label,
           },
@@ -288,7 +288,7 @@ export class TabController {
         this.tabOverlaySeq.set(tabId, seq);
 
         if (active) {
-          this.activeAgentTabs.set(tabId, label || "Antigravity");
+          this.activeAgentTabs.set(tabId, label || "Jarvis");
           void this.markTabInBlueGroup(tabId, seq);
         } else {
           this.activeAgentTabs.delete(tabId);
@@ -301,7 +301,7 @@ export class TabController {
         const op = this.sendOverlayMessage(
           tabId,
           {
-            type: "agy_overlay",
+            type: "jarvis_overlay",
             active,
             label,
           },
@@ -1153,8 +1153,8 @@ export class TabController {
         try {
           const existingGroups = await chrome.tabGroups.query({
             windowId: tab.windowId,
-            title: "✦ Antigravity",
-            color: "blue",
+            title: "Jarvis",
+            color: "cyan",
           });
           if (existingGroups.length > 0 && typeof existingGroups[0].id === "number") {
             targetGroupId = existingGroups[0].id;
@@ -1192,8 +1192,8 @@ export class TabController {
 
       this.agentGroupId = groupId;
       await chrome.tabGroups.update(groupId, {
-        title: "✦ Antigravity",
-        color: "blue",
+        title: "Jarvis",
+        color: "cyan",
         collapsed: false,
       });
     } catch {
@@ -1209,9 +1209,12 @@ export class TabController {
         await chrome.tabs.ungroup([tabId]);
         return;
       }
-      // Also clean up Antigravity group if service worker restarted and lost agentGroupId
+      // Also clean up Jarvis group if service worker restarted and lost agentGroupId
       const group = await chrome.tabGroups.get(tab.groupId);
-      if (group.title === "✦ Antigravity" && group.color === "blue") {
+      if (
+        (group.title === "Jarvis" && group.color === "cyan") ||
+        (group.title === "✦ Antigravity" && group.color === "blue")
+      ) {
         await chrome.tabs.ungroup([tabId]);
       }
     } catch {

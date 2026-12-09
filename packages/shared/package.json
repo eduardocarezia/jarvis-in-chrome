@@ -1,5 +1,5 @@
 {
-  "name": "@antigravity-chrome/shared",
+  "name": "@jarvis-chrome/shared",
   "version": "1.0.0",
   "type": "module",
   "main": "./dist/index.js",

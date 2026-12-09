@@ -1,4 +1,4 @@
-import type { MediaItem, MediaKind } from "@antigravity-chrome/shared";
+import type { MediaItem, MediaKind } from "@jarvis-chrome/shared";
 
 const MAX_MEDIA_PER_TAB = 60;
 

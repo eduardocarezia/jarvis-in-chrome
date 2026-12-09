@@ -1,5 +1,5 @@
 {
-  "name": "@antigravity-chrome/extension",
+  "name": "@jarvis-chrome/extension",
   "version": "1.0.0",
   "type": "module",
   "scripts": {
@@ -7,7 +7,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@antigravity-chrome/shared": "*"
+    "@jarvis-chrome/shared": "*"
   },
   "devDependencies": {
     "@types/chrome": "^0.0.314",

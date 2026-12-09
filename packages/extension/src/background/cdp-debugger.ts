@@ -1,4 +1,4 @@
-import type { ConsoleLogEntry, NetworkRequestEntry } from "@antigravity-chrome/shared";
+import type { ConsoleLogEntry, NetworkRequestEntry } from "@jarvis-chrome/shared";
 
 const MAX_BUFFER = 120;
 

@@ -1,6 +1,6 @@
 (() => {
-  const ROOT_ID = "antigravity-chrome-overlay-root";
-  const MARKER_KEY = "__antigravityOverlayLoaded";
+  const ROOT_ID = "jarvis-chrome-overlay-root";
+  const MARKER_KEY = "__jarvisChromeOverlayLoaded";
 
   // Guard against double injection when auto-injected via chrome.scripting
   const w = window as unknown as Record<string, boolean>;
@@ -100,17 +100,17 @@
       @keyframes agyEdgeGlow {
         0%, 100% {
           box-shadow:
-            inset 0 0 0 3px rgba(56, 189, 248, 0.92),
-            inset 16px 0 34px -6px rgba(14, 165, 233, 0.72),
-            inset -16px 0 34px -6px rgba(14, 165, 233, 0.72),
-            inset 0 0 42px 4px rgba(37, 99, 235, 0.34);
+            inset 0 0 0 3px rgba(120, 255, 226, 0.92),
+            inset 16px 0 34px -6px rgba(92, 230, 201, 0.68),
+            inset -16px 0 34px -6px rgba(92, 230, 201, 0.68),
+            inset 0 0 42px 4px rgba(47, 124, 116, 0.36);
         }
         50% {
           box-shadow:
-            inset 0 0 0 3.5px rgba(96, 165, 250, 0.98),
-            inset 22px 0 46px -4px rgba(56, 189, 248, 0.86),
-            inset -22px 0 46px -4px rgba(56, 189, 248, 0.86),
-            inset 0 0 58px 6px rgba(59, 130, 246, 0.44);
+            inset 0 0 0 3.5px rgba(168, 255, 237, 0.98),
+            inset 22px 0 46px -4px rgba(120, 255, 226, 0.85),
+            inset -22px 0 46px -4px rgba(120, 255, 226, 0.85),
+            inset 0 0 58px 6px rgba(79, 191, 169, 0.44);
         }
       }
       @keyframes agyBeamSide {
@@ -164,7 +164,7 @@
         left: 0;
         width: 4px;
         height: 36%;
-        background: linear-gradient(180deg, transparent, #e0f2fe, #38bdf8, transparent);
+        background: linear-gradient(180deg, transparent, #e8fffa, #78ffe2, transparent);
         filter: blur(1px);
         animation: agyBeamSide 2.6s linear infinite;
       }
@@ -175,7 +175,7 @@
         right: 0;
         width: 4px;
         height: 36%;
-        background: linear-gradient(180deg, transparent, #38bdf8, #e0f2fe, transparent);
+        background: linear-gradient(180deg, transparent, #78ffe2, #e8fffa, transparent);
         filter: blur(1px);
         animation: agyBeamSide 2.6s linear infinite reverse;
       }
@@ -183,12 +183,12 @@
         position: fixed;
         pointer-events: none;
         opacity: 0;
-        border-radius: 9px;
-        border: 2px solid #38bdf8;
-        background: rgba(56, 189, 248, 0.13);
+        border-radius: 3px;
+        border: 2px solid #78ffe2;
+        background: rgba(120, 255, 226, 0.12);
         box-shadow:
-          0 0 0 1.5px rgba(224, 242, 254, 0.42),
-          0 0 22px rgba(14, 165, 233, 0.72);
+          0 0 0 1px rgba(232, 255, 250, 0.42),
+          0 0 20px rgba(92, 230, 201, 0.65);
         transition:
           left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
           top 0.18s cubic-bezier(0.22, 1, 0.36, 1),
@@ -213,8 +213,8 @@
         display: flex;
         align-items: flex-start;
         filter:
-          drop-shadow(0 0 9px rgba(56, 189, 248, 0.92))
-          drop-shadow(0 5px 12px rgba(2, 6, 23, 0.6));
+          drop-shadow(0 0 9px rgba(120, 255, 226, 0.92))
+          drop-shadow(0 5px 12px rgba(5, 18, 20, 0.7));
       }
       .agy-cursor.visible {
         opacity: 1;
@@ -241,29 +241,30 @@
         margin-left: 4px;
         margin-top: 15px;
         padding: 3px 9px;
-        border-radius: 999px;
-        background: linear-gradient(135deg, rgba(2, 132, 199, 0.96), rgba(37, 99, 235, 0.96));
-        border: 1px solid rgba(186, 230, 253, 0.82);
-        color: #ffffff;
-        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-        font-size: 11px;
+        border-radius: 3px;
+        background: rgba(7, 26, 28, 0.96);
+        border: 1.5px solid #78ffe2;
+        color: #78ffe2;
+        font-family: "Martian Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 10.5px;
         font-weight: 700;
         line-height: 1.25;
-        letter-spacing: 0.01em;
+        letter-spacing: 0.05em;
+        text-transform: uppercase;
         white-space: nowrap;
-        max-width: 170px;
+        max-width: 180px;
         overflow: hidden;
         text-overflow: ellipsis;
-        box-shadow: 0 5px 16px rgba(14, 165, 233, 0.5);
+        box-shadow: 0 4px 16px rgba(120, 255, 226, 0.32);
       }
       .agy-ripple {
         position: fixed;
         width: 28px;
         height: 28px;
         border-radius: 50%;
-        border: 2.5px solid #7dd3fc;
-        background: rgba(56, 189, 248, 0.34);
-        box-shadow: 0 0 18px rgba(56, 189, 248, 0.88);
+        border: 2.5px solid #a8ffed;
+        background: rgba(120, 255, 226, 0.32);
+        box-shadow: 0 0 18px rgba(120, 255, 226, 0.88);
         pointer-events: none;
         animation: agyRipple 0.52s ease-out forwards;
       }
@@ -271,15 +272,15 @@
         width: 24px;
         height: 24px;
         border-width: 2px;
-        background: rgba(56, 189, 248, 0.2);
+        background: rgba(120, 255, 226, 0.2);
         animation: agyRippleSoft 0.48s ease-out forwards;
       }
       .agy-scroll-trail {
         position: fixed;
         pointer-events: none;
         border-radius: 999px;
-        background: linear-gradient(180deg, rgba(56, 189, 248, 0), rgba(125, 211, 252, 0.95), rgba(37, 99, 235, 0));
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.78);
+        background: linear-gradient(180deg, rgba(120, 255, 226, 0), rgba(168, 255, 237, 0.95), rgba(92, 230, 201, 0));
+        box-shadow: 0 0 16px rgba(120, 255, 226, 0.78);
       }
       .agy-scroll-trail.dir-down {
         width: 4px;
@@ -294,13 +295,13 @@
       .agy-scroll-trail.dir-right {
         width: 44px;
         height: 4px;
-        background: linear-gradient(90deg, rgba(56, 189, 248, 0), rgba(125, 211, 252, 0.95), rgba(37, 99, 235, 0));
+        background: linear-gradient(90deg, rgba(120, 255, 226, 0), rgba(168, 255, 237, 0.95), rgba(92, 230, 201, 0));
         animation: agyScrollFadeRight 0.45s ease-out forwards;
       }
       .agy-scroll-trail.dir-left {
         width: 44px;
         height: 4px;
-        background: linear-gradient(90deg, rgba(56, 189, 248, 0), rgba(125, 211, 252, 0.95), rgba(37, 99, 235, 0));
+        background: linear-gradient(90deg, rgba(120, 255, 226, 0), rgba(168, 255, 237, 0.95), rgba(92, 230, 201, 0));
         animation: agyScrollFadeLeft 0.45s ease-out forwards;
       }
     `;
@@ -318,16 +319,16 @@
       <svg class="agy-cursor-svg" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
         <defs>
           <linearGradient id="agyCursorBlue" x1="3" y1="3" x2="23" y2="23" gradientUnits="userSpaceOnUse">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#2563eb"/>
+            <stop offset="0%" stop-color="#a8ffed"/>
+            <stop offset="100%" stop-color="#2f7c74"/>
           </linearGradient>
         </defs>
-        <path d="M4 3L23.5 11.8L14.8 14.8L11.4 24L4 3Z" fill="url(#agyCursorBlue)" stroke="#ffffff" stroke-width="2.1" stroke-linejoin="round"/>
+        <path d="M4 3L23.5 11.8L14.8 14.8L11.4 24L4 3Z" fill="url(#agyCursorBlue)" stroke="#e8fffa" stroke-width="2" stroke-linejoin="round"/>
       </svg>
     `;
     cursorTagEl = document.createElement("span");
     cursorTagEl.className = "agy-cursor-tag";
-    cursorTagEl.textContent = "✦ Antigravity";
+    cursorTagEl.textContent = "Jarvis";
     cursorEl.appendChild(cursorTagEl);
 
     shadowRoot.append(style, borderEl, highlightEl, cursorEl);
@@ -345,7 +346,7 @@
 
   function formatBadge(actionLabel?: string): string {
     const clean = actionLabel?.trim();
-    return clean ? `✦ ${clean}` : "✦ Antigravity";
+    return clean ? `▸ ${clean}` : "Jarvis";
   }
 
   function scheduleCursorIdleFade(): void {
@@ -602,7 +603,7 @@
       return false;
     }
 
-    if (msg.type === "agy_overlay") {
+    if (msg.type === "jarvis_overlay" || msg.type === "agy_overlay") {
       setOverlayActive(Boolean(msg.active), typeof msg.label === "string" ? msg.label : undefined);
       sendResponse({ ok: true });
       return false;

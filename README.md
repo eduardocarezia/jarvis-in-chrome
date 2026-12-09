@@ -1,6 +1,6 @@
-# Antigravity in Chrome
+# Jarvis in Chrome
 
-Extensão para Google Chrome (Manifest V3) no estilo **Claude in Chrome**, feita para o **Google Antigravity**.
+Extensão para Google Chrome (Manifest V3) + ponte MCP universal (`http://127.0.0.1:47821/mcp` e `stdio`) + Side Panel com a identidade visual LED do **Jarvis**, compatível com **qualquer agente ou cliente MCP** (Jarvis, Claude Code, Cursor, Antigravity, Codex, Windsurf, etc.).
 
 Ela roda direto no seu **perfil real do Google Chrome** — usando seus logins, cookies, sessões autenticadas e cache já existentes — sem precisar abrir `chrome://inspect/#remote-debugging` nem copiar perfis.
 
@@ -8,20 +8,19 @@ Ela roda direto no seu **perfil real do Google Chrome** — usando seus logins, 
 
 ## O que ela faz
 
-1. **Side Panel com Chat do Antigravity dentro do Chrome**
-   - Converse com o Antigravity olhando para a aba atual (com contexto automático do título, URL, texto e elementos interativos da página).
-   - Escolha o modelo (`agy models`), acompanhe as ferramentas executadas em tempo real e interrompa a qualquer momento.
-2. **Ponte MCP para o Antigravity App, IDE e CLI (`http://127.0.0.1:47821/mcp`)**
-   - Expõe **23 ferramentas MCP** para qualquer agente do Antigravity ler e controlar o seu Chrome real:
+1. **Ponte MCP universal para qualquer IA (`http://127.0.0.1:47821/mcp`)**
+   - Expõe **23 ferramentas MCP** para qualquer agente ler e controlar o seu Chrome real:
      - Abas: `chrome_list_tabs`, `chrome_get_active_tab`, `chrome_new_tab`, `chrome_close_tab`, `chrome_switch_tab`
      - Navegação: `chrome_navigate`, `chrome_go_back`, `chrome_go_forward`, `chrome_reload`, `chrome_wait_for`
      - Leitura e ação: `chrome_read_page` (sistema de referências `[ref_1]`, `[ref_2]`...), `chrome_click`, `chrome_type`, `chrome_press_key`, `chrome_hover`, `chrome_scroll`, `chrome_select_option`, `chrome_upload_file` (arquivos grandes direto do disco via CDP `DOM.setFileInputFiles`)
-     - Mídia e vídeos (sem DRM): `chrome_list_media` (captura passiva via `webRequest` + DOM `<video>`) e `chrome_download_media` (`chrome.downloads` para vídeos diretos via HTTPS/HSTS + `ffmpeg` para remux de HLS `.m3u8` não criptografados em `~/Downloads/antigravity-media`)
+     - Mídia e vídeos (sem DRM): `chrome_list_media` (captura passiva via `webRequest` + DOM `<video>`) e `chrome_download_media` (`chrome.downloads` para vídeos diretos via HTTPS/HSTS + `ffmpeg` para remux de HLS `.m3u8` não criptografados em `~/Downloads/jarvis-media`)
      - Inspeção visual e debug: `chrome_screenshot` (retorna imagem real ao modelo), `chrome_get_console_logs`, `chrome_get_network_requests`, `chrome_evaluate_js`
-3. **Overlay visual e segurança estilo Claude in Chrome**
-   - Borda luminosa na aba enquanto o agente age + pílula flutuante com botão **Parar** (assume controle imediato).
-   - Aba **Atividade** com log ao vivo de cada ação e abas conectadas.
-   - Aba **Permissões** com política de domínios (**Permitir todos** vs **Allowlist**), **Denylist**, bloqueio automático de `chrome://` e toggle para `evaluate_js`.
+2. **Side Panel com identidade Jarvis**
+   - Chat direto na barra lateral do Chrome (quando a CLI `agy` está disponível) olhando para a aba ativa.
+   - Aba **Atividade** com detecção de vídeos/HLS, abas conectadas e log ao vivo de ações do agente.
+   - Aba **Permissões** com política de domínios (**Permitir todos** vs **Allowlist**), **Denylist**, bloqueio automático de `chrome://` e toggle para `chrome_evaluate_js`.
+3. **Overlay visual e segurança**
+   - Borda luminosa LED ciano na aba enquanto qualquer agente age + cursor animado com badge **Jarvis** e botão **Parar** no Side Panel para assumir o controle imediatamente.
 
 ---
 
@@ -30,7 +29,7 @@ Ela roda direto no seu **perfil real do Google Chrome** — usando seus logins, 
 ```text
 packages/
 ├── shared/     # Protocolo e tipos TypeScript (RPC, eventos, permissões)
-├── bridge/     # Servidor local (127.0.0.1:47821): WebSocket + Streamable HTTP MCP + Chat via `agy`
+├── bridge/     # Servidor local (127.0.0.1:47821): WebSocket + Streamable HTTP MCP + Chat
 └── extension/  # Extensão Chrome MV3 (Service Worker, CDP/DOM Controller, Overlay, Side Panel)
 ```
 
@@ -41,7 +40,8 @@ packages/
 ### 1. Compilar e iniciar o Bridge local
 
 ```bash
-cd /Users/eduardocarezia/Applications/Apps/antigravity-in-chrome
+git clone https://github.com/eduardocarezia/jarvis-in-chrome.git
+cd jarvis-in-chrome
 npm install
 npm run build
 npm start
@@ -54,38 +54,33 @@ O bridge vai subir em `http://127.0.0.1:47821` (MCP em `http://127.0.0.1:47821/m
 1. Abra `chrome://extensions` no seu Google Chrome (com o perfil onde estão seus logins/cookies).
 2. Ative **Modo do desenvolvedor** (canto superior direito).
 3. Clique em **Carregar sem compactação** (*Load unpacked*).
-4. Selecione a pasta:
-   ```text
-   /Users/eduardocarezia/Applications/Apps/antigravity-in-chrome/packages/extension/dist
-   ```
-5. Fixe o ícone **Antigravity in Chrome** na barra do Chrome e clique nele para abrir o **Side Panel**.
-   - Quando conectado ao bridge, o ícone exibe o badge verde **`ON`**.
+4. Selecione a pasta `packages/extension/dist` dentro do repositório clonado.
+5. Fixe o ícone **Jarvis in Chrome** na barra do Chrome e clique nele para abrir o **Side Panel**.
+   - Quando conectado ao bridge, o ícone exibe o badge **`ON`**.
 
-### 3. Registrar o servidor MCP no Antigravity
+### 3. Conectar ao seu cliente MCP favorito
 
-Execute o script de 1 comando:
-
-```bash
-chmod +x scripts/setup-mcp.sh
-./scripts/setup-mcp.sh
-```
-
-Isso registra `antigravity-chrome` apontando para `http://127.0.0.1:47821/mcp` (globalmente para Antigravity App, IDE e CLI).
-
-Se preferir adicionar manualmente em `~/.gemini/config/mcp_config.json`:
+Adicione o servidor `jarvis-chrome` no seu cliente MCP (Jarvis, Antigravity, Claude Code, Cursor, Codex, etc.):
 
 ```json
 {
   "mcpServers": {
-    "antigravity-chrome": {
+    "jarvis-chrome": {
       "serverUrl": "http://127.0.0.1:47821/mcp"
     }
   }
 }
 ```
 
-> **Modo `stdio` alternativo:** se quiser conectar via `stdio` em vez de HTTP, use:
-> `node /Users/eduardocarezia/Applications/Apps/antigravity-in-chrome/packages/bridge/dist/mcp-stdio.js`
+Ou execute o helper:
+
+```bash
+chmod +x scripts/setup-mcp.sh
+./scripts/setup-mcp.sh
+```
+
+> **Modo `stdio` alternativo:** se o cliente exigir `stdio` em vez de Streamable HTTP, use:
+> `node <caminho-do-repo>/packages/bridge/dist/mcp-stdio.js`
 > (o bridge continua precisando estar rodando via `npm start`).
 
 ---

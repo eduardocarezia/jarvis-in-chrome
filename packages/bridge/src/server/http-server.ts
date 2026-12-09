@@ -7,7 +7,7 @@ import type {
   ChatMessageRequest,
   ChromeActionName,
   PermissionConfig,
-} from "@antigravity-chrome/shared";
+} from "@jarvis-chrome/shared";
 import type { ChromeHubService } from "../services/chrome-hub.service.js";
 import type { PermissionService } from "../services/permission.service.js";
 import type { AgyChatService } from "../services/agy-chat.service.js";

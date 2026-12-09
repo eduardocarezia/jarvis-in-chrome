@@ -10,7 +10,7 @@ import {
   type PermissionConfig,
   type SidePanelStreamEvent,
   type TabInfo,
-} from "@antigravity-chrome/shared";
+} from "@jarvis-chrome/shared";
 import type { PermissionService } from "./permission.service.js";
 
 interface PendingCall {
@@ -394,7 +394,7 @@ export class ChromeHubService {
   ): Promise<T> {
     if (!this.isExtensionConnected()) {
       throw new Error(
-        "Extensão 'Antigravity in Chrome' não está conectada. Abra o Google Chrome com a extensão carregada e verifique o status no Side Panel.",
+        "Extensão 'Jarvis in Chrome' não está conectada. Abra o Google Chrome com a extensão carregada e verifique o status no Side Panel.",
       );
     }
 

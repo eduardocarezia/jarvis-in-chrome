@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT } from "@antigravity-chrome/shared";
+import { DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT } from "@jarvis-chrome/shared";
 import { PermissionService } from "./services/permission.service.js";
 import { ChromeHubService } from "./services/chrome-hub.service.js";
 import { AgyChatService } from "./services/agy-chat.service.js";
@@ -17,16 +17,16 @@ const bridge = createBridgeServer({ host, port, hub, permissions, chat });
 
 async function main() {
   await bridge.start();
-  console.log(`\n🚀 Antigravity in Chrome Bridge rodando em http://${host}:${port}`);
+  console.log(`\n🚀 Jarvis in Chrome Bridge rodando em http://${host}:${port}`);
   console.log(`   • Streamable HTTP MCP:  ${mcpUrl}`);
   console.log(`   • Extension WebSocket:  ws://${host}:${port}/ws/extension`);
   console.log(`   • Side Panel WebSocket: ws://${host}:${port}/ws/sidepanel`);
-  console.log(`   • Antigravity CLI (agy): ${chat.isAvailable() ? "detectada ✓" : "não encontrada (chat desativado, MCP funciona normalmente)"}`);
-  console.log(`\nAguardando a extensão 'Antigravity in Chrome' conectar...\n`);
+  console.log(`   • Chat local (agy CLI): ${chat.isAvailable() ? "detectada ✓" : "não encontrada (MCP universal funciona normalmente com qualquer IA)"}`);
+  console.log(`\nAguardando a extensão 'Jarvis in Chrome' conectar...\n`);
 }
 
 const shutdown = async () => {
-  console.log("\nEncerrando Antigravity in Chrome Bridge...");
+  console.log("\nEncerrando Jarvis in Chrome Bridge...");
   await bridge.stop();
   process.exit(0);
 };

@@ -1,10 +1,11 @@
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { ChromeActionName, PermissionConfig } from "@antigravity-chrome/shared";
+import type { ChromeActionName, PermissionConfig } from "@jarvis-chrome/shared";
 
-const CONFIG_DIR = path.join(os.homedir(), ".antigravity-in-chrome");
+const CONFIG_DIR = path.join(os.homedir(), ".jarvis-in-chrome");
 const CONFIG_FILE = path.join(CONFIG_DIR, "permissions.json");
+const LEGACY_CONFIG_FILE = path.join(os.homedir(), ".antigravity-in-chrome", "permissions.json");
 
 const HARD_BLOCKED_PROTOCOLS = ["chrome:", "chrome-extension:", "edge:", "about:", "devtools:"];
 
@@ -46,8 +47,14 @@ export class PermissionService {
 
   private load(): PermissionConfig {
     try {
-      if (fs.existsSync(this.filePath)) {
-        const parsed = JSON.parse(fs.readFileSync(this.filePath, "utf8")) as Partial<PermissionConfig>;
+      const sourceFile =
+        fs.existsSync(this.filePath)
+          ? this.filePath
+          : this.filePath === CONFIG_FILE && fs.existsSync(LEGACY_CONFIG_FILE)
+            ? LEGACY_CONFIG_FILE
+            : null;
+      if (sourceFile) {
+        const parsed = JSON.parse(fs.readFileSync(sourceFile, "utf8")) as Partial<PermissionConfig>;
         return {
           mode: parsed.mode === "allowlist_only" ? "allowlist_only" : "allow_all",
           allowlist: Array.isArray(parsed.allowlist) ? parsed.allowlist.map(String) : [...DEFAULT_CONFIG.allowlist],

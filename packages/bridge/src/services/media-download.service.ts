@@ -2,10 +2,10 @@ import { execFileSync, spawn } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
-import type { MediaKind } from "@antigravity-chrome/shared";
+import type { MediaKind } from "@jarvis-chrome/shared";
 import type { ChromeHubService } from "./chrome-hub.service.js";
 
-const DEFAULT_OUTPUT_DIR = path.join(os.homedir(), "Downloads", "antigravity-media");
+const DEFAULT_OUTPUT_DIR = path.join(os.homedir(), "Downloads", "jarvis-media");
 
 const DRM_MARKERS = [
   /ContentProtection/i,
@@ -215,7 +215,7 @@ export class MediaDownloadService {
         {
           url: opts.url,
           filename: opts.filename,
-          subfolder: "antigravity-media",
+          subfolder: "jarvis-media",
         },
       );
       return {

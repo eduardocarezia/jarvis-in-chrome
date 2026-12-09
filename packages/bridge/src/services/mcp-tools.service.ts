@@ -2,7 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import type { PageSnapshot, TabInfo } from "@antigravity-chrome/shared";
+import type { PageSnapshot, TabInfo } from "@jarvis-chrome/shared";
 import type { ChromeHubService } from "./chrome-hub.service.js";
 import { MediaDownloadService } from "./media-download.service.js";
 
@@ -53,7 +53,7 @@ function formatSnapshotForAgent(snap: PageSnapshot): string {
 export function createChromeMcpServer(hub: ChromeHubService, mediaService?: MediaDownloadService): McpServer {
   const media = mediaService ?? new MediaDownloadService(hub);
   const server = new McpServer({
-    name: "antigravity-in-chrome",
+    name: "jarvis-in-chrome",
     version: "1.0.0",
   });
 
@@ -509,14 +509,14 @@ export function createChromeMcpServer(hub: ChromeHubService, mediaService?: Medi
 
   server.tool(
     "chrome_download_media",
-    "Baixa um vídeo direto (.mp4/.webm/.mov via chrome.downloads respeitando HTTPS/HSTS), une vídeo + áudio separados (passando audioUrl via ffmpeg sem perda), ou baixa stream HLS (.m3u8) não criptografado (via ffmpeg para ~/Downloads/antigravity-media). Streams protegidos por DRM ou criptografia são recusados.",
+    "Baixa um vídeo direto (.mp4/.webm/.mov via chrome.downloads respeitando HTTPS/HSTS), une vídeo + áudio separados (passando audioUrl via ffmpeg sem perda), ou baixa stream HLS (.m3u8) não criptografado (via ffmpeg para ~/Downloads/jarvis-media). Streams protegidos por DRM ou criptografia são recusados.",
     {
       url: z.string().url().describe("URL do vídeo ou manifesto .m3u8 obtido em chrome_list_media."),
       audioUrl: z.string().url().optional().describe("URL da faixa de áudio separada (ex.: Instagram/Facebook DASH) para unir ao vídeo via ffmpeg."),
       kind: z.enum(["direct", "hls", "dash"]).optional().describe("Tipo de mídia (detectado automaticamente se omitido)."),
       filename: z.string().optional().describe("Nome de arquivo desejado (sem precisar de extensão)."),
       referer: z.string().optional().describe("URL da página de origem (Referer)."),
-      outputDir: z.string().optional().describe("Pasta destino local (apenas para HLS/mux ffmpeg; padrão: ~/Downloads/antigravity-media)."),
+      outputDir: z.string().optional().describe("Pasta destino local (apenas para HLS/mux ffmpeg; padrão: ~/Downloads/jarvis-media)."),
     },
     async (params) => {
       try {

@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Antigravity in Chrome",
+  "name": "Jarvis in Chrome",
   "version": "1.0.0",
-  "description": "Use o Google Antigravity direto no seu Chrome real (com seus logins, cookies e cache) via Side Panel e ponte MCP.",
+  "description": "Controle e automatize seu Google Chrome real (logins, cookies e abas) com qualquer IA via MCP e Side Panel no estilo Jarvis.",
   "permissions": [
     "sidePanel",
     "tabs",
@@ -23,7 +23,7 @@
     "type": "module"
   },
   "action": {
-    "default_title": "Abrir Antigravity in Chrome",
+    "default_title": "Abrir Jarvis in Chrome",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",

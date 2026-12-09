@@ -1,17 +1,17 @@
 {
-  "name": "antigravity-in-chrome",
+  "name": "jarvis-in-chrome",
   "version": "1.0.0",
   "private": true,
-  "description": "Chrome extension + local MCP bridge & Side Panel chat for Google Antigravity",
+  "description": "Jarvis Chrome extension + universal local MCP bridge & Side Panel for any AI agent",
   "workspaces": [
     "packages/*"
   ],
   "scripts": {
-    "build": "npm run build -w @antigravity-chrome/shared && npm run build -w @antigravity-chrome/bridge && npm run build -w @antigravity-chrome/extension",
-    "dev:bridge": "npm run dev -w @antigravity-chrome/bridge",
-    "start": "npm run start -w @antigravity-chrome/bridge",
-    "typecheck": "npm run typecheck -w @antigravity-chrome/shared && npm run typecheck -w @antigravity-chrome/bridge && npm run typecheck -w @antigravity-chrome/extension",
-    "test": "npm run test -w @antigravity-chrome/bridge"
+    "build": "npm run build -w @jarvis-chrome/shared && npm run build -w @jarvis-chrome/bridge && npm run build -w @jarvis-chrome/extension",
+    "dev:bridge": "npm run dev -w @jarvis-chrome/bridge",
+    "start": "npm run start -w @jarvis-chrome/bridge",
+    "typecheck": "npm run typecheck -w @jarvis-chrome/shared && npm run typecheck -w @jarvis-chrome/bridge && npm run typecheck -w @jarvis-chrome/extension",
+    "test": "npm run test -w @jarvis-chrome/bridge"
   },
   "engines": {
     "node": ">=20.0.0"

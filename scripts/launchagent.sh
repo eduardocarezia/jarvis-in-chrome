@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-LABEL="com.antigravity.chrome-bridge"
+LABEL="com.jarvis.chrome-bridge"
 PLIST="$HOME/Library/LaunchAgents/$LABEL.plist"
 UID_NUM="$(id -u)"
 ACTION="${1:-status}"
 
-mkdir -p "$HOME/.antigravity-in-chrome"
+mkdir -p "$HOME/.jarvis-in-chrome"
 
 case "$ACTION" in
   install)
@@ -36,7 +36,7 @@ case "$ACTION" in
     echo ""
     ;;
   logs)
-    tail -n 50 "$HOME/.antigravity-in-chrome/bridge.log" "$HOME/.antigravity-in-chrome/bridge.error.log"
+    tail -n 50 "$HOME/.jarvis-in-chrome/bridge.log" "$HOME/.jarvis-in-chrome/bridge.error.log"
     ;;
   *)
     echo "Uso: $0 {install|restart|uninstall|status|logs}"

@@ -3,12 +3,12 @@ import {
   DEFAULT_BRIDGE_PORT,
   type BridgeToExtensionMessage,
   type ExtensionToBridgeMessage,
-} from "@antigravity-chrome/shared";
+} from "@jarvis-chrome/shared";
 import { CdpDebuggerManager } from "./cdp-debugger.js";
 import { MediaSniffer } from "./media-sniffer.js";
 import { TabController } from "./tab-controller.js";
 
-const KEEPALIVE_ALARM = "antigravity_bridge_keepalive";
+const KEEPALIVE_ALARM = "jarvis_bridge_keepalive";
 const STORAGE_BRIDGE_URL_KEY = "bridgeHttpUrl";
 const DEFAULT_HTTP_URL = `http://${DEFAULT_BRIDGE_HOST}:${DEFAULT_BRIDGE_PORT}`;
 
@@ -29,10 +29,12 @@ function toWsUrl(httpUrl: string): string {
 function updateBadge(state: "connected" | "paused" | "offline"): void {
   if (state === "connected") {
     void chrome.action.setBadgeText({ text: "ON" });
-    void chrome.action.setBadgeBackgroundColor({ color: "#10b981" });
+    void chrome.action.setBadgeBackgroundColor({ color: "#78ffe2" });
+    void chrome.action.setBadgeTextColor?.({ color: "#032722" });
   } else if (state === "paused") {
     void chrome.action.setBadgeText({ text: "II" });
-    void chrome.action.setBadgeBackgroundColor({ color: "#f59e0b" });
+    void chrome.action.setBadgeBackgroundColor({ color: "#ffd580" });
+    void chrome.action.setBadgeTextColor?.({ color: "#051214" });
   } else {
     void chrome.action.setBadgeText({ text: "" });
   }
@@ -192,14 +194,14 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
     return true;
   }
 
-  if (message?.type === "agy_set_paused") {
+  if (message?.type === "jarvis_set_paused" || message?.type === "agy_set_paused") {
     isPaused = Boolean(message.paused);
     updateBadge(ws && ws.readyState === WebSocket.OPEN ? (isPaused ? "paused" : "connected") : "offline");
     sendResponse({ ok: true });
     return true;
   }
 
-  if (message?.type === "agy_reconnect_bridge") {
+  if (message?.type === "jarvis_reconnect_bridge" || message?.type === "agy_reconnect_bridge") {
     if (typeof message.bridgeHttpUrl === "string" && message.bridgeHttpUrl) {
       currentBridgeHttpUrl = message.bridgeHttpUrl;
       void chrome.storage.local.set({ [STORAGE_BRIDGE_URL_KEY]: currentBridgeHttpUrl });

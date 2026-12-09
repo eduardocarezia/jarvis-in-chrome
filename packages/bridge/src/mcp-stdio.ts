@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
-import { DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT, type ChromeActionName } from "@antigravity-chrome/shared";
+import { DEFAULT_BRIDGE_HOST, DEFAULT_BRIDGE_PORT, type ChromeActionName } from "@jarvis-chrome/shared";
 import { createChromeMcpServer } from "./services/mcp-tools.service.js";
 import type { ChromeHubService } from "./services/chrome-hub.service.js";
 

@@ -7,7 +7,7 @@ import {
   type PermissionConfig,
   type SidePanelStreamEvent,
   type TabInfo,
-} from "@antigravity-chrome/shared";
+} from "@jarvis-chrome/shared";
 
 const STORAGE_BRIDGE_URL_KEY = "bridgeHttpUrl";
 const DEFAULT_HTTP_URL = `http://${DEFAULT_BRIDGE_HOST}:${DEFAULT_BRIDGE_PORT}`;
@@ -124,7 +124,7 @@ function updateStatusUI(): void {
   if (activeAgentTab) {
     const tabMeta = currentTabs.find((t) => t.id === activeAgentTab!.tabId);
     agentTabBar.classList.remove("hidden");
-    agentTabTitle.textContent = `✦ ${tabMeta?.title || activeAgentTab.title || `Aba #${activeAgentTab.tabId}`}`;
+    agentTabTitle.textContent = `▸ ${tabMeta?.title || activeAgentTab.title || `Aba #${activeAgentTab.tabId}`}`;
     agentTabAction.textContent = activeAgentTab.label;
   } else {
     agentTabBar.classList.add("hidden");
@@ -330,7 +330,7 @@ function handleStreamEvent(ev: SidePanelStreamEvent): void {
 
     case "permissions_updated":
       applyPermissionsToForm(ev.config);
-      void chrome.runtime.sendMessage({ type: "agy_set_paused", paused: ev.config.paused });
+      void chrome.runtime.sendMessage({ type: "jarvis_set_paused", paused: ev.config.paused });
       break;
 
     case "action_log": {
@@ -488,7 +488,7 @@ btnPause.addEventListener("click", async () => {
     if (res.ok) {
       const cfg = (await res.json()) as PermissionConfig;
       applyPermissionsToForm(cfg);
-      void chrome.runtime.sendMessage({ type: "agy_set_paused", paused: cfg.paused });
+      void chrome.runtime.sendMessage({ type: "jarvis_set_paused", paused: cfg.paused });
     }
   } catch {
     // ignore
@@ -649,7 +649,7 @@ btnSaveBridge.addEventListener("click", async () => {
   if (!next) return;
   bridgeHttpUrl = next;
   await chrome.storage.local.set({ [STORAGE_BRIDGE_URL_KEY]: bridgeHttpUrl });
-  void chrome.runtime.sendMessage({ type: "agy_reconnect_bridge", bridgeHttpUrl });
+  void chrome.runtime.sendMessage({ type: "jarvis_reconnect_bridge", bridgeHttpUrl });
   if (ws) ws.close();
   connectSidePanelWs();
 });

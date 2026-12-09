@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Antigravity in Chrome</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <div class="brand-mark" aria-hidden="true">✦</div>
+          <div class="brand-copy">
+            <h1>Antigravity</h1>
+            <div class="status-row">
+              <span id="status-dot" class="status-dot offline"></span>
+              <span id="status-text" class="status-text">Conectando ao bridge...</span>
+            </div>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button id="btn-pause" class="icon-btn" title="Pausar/Retomar ações do agente">
+            <span id="pause-label">Pausar</span>
+          </button>
+          <button id="btn-new-chat" class="icon-btn" title="Nova conversa">+</button>
+        </div>
+      </header>
+
+      <nav class="tabbar" role="tablist">
+        <button class="tab-btn active" data-tab="chat" role="tab">Chat</button>
+        <button class="tab-btn" data-tab="activity" role="tab">
+          Atividade <span id="activity-count" class="badge">0</span>
+        </button>
+        <button class="tab-btn" data-tab="permissions" role="tab">Permissões</button>
+      </nav>
+
+      <div id="agent-tab-bar" class="agent-tab-bar hidden">
+        <div class="agent-tab-info">
+          <span class="agent-live-dot"></span>
+          <div class="agent-tab-copy">
+            <div id="agent-tab-title" class="agent-tab-title">Antigravity em ação</div>
+            <div id="agent-tab-action" class="agent-tab-action">Controlando aba...</div>
+          </div>
+        </div>
+        <button id="btn-jump-agent-tab" class="jump-btn">Ver aba</button>
+      </div>
+
+      <!-- TAB: CHAT -->
+      <section id="view-chat" class="view active">
+        <div id="offline-banner" class="banner warning hidden">
+          <strong>Bridge local offline.</strong>
+          <span>Rode <code>npm start</code> na pasta <code>antigravity-in-chrome</code> para conectar o Chrome ao Antigravity.</span>
+        </div>
+
+        <div id="chat-messages" class="chat-messages">
+          <div id="empty-state" class="empty-state">
+            <div class="empty-orbit">✦</div>
+            <h2>Antigravity no seu Chrome</h2>
+            <p>
+              Converse com o agente usando sua sessão real do Chrome (logins, cookies e abas abertas) ou deixe o Antigravity App/IDE/CLI controlar o navegador via MCP.
+            </p>
+            <div class="quick-prompts">
+              <button class="chip" data-prompt="Resuma o conteúdo principal desta página em tópicos objetivos.">
+                Resumir esta página
+              </button>
+              <button class="chip" data-prompt="Inspecione os erros do console e requisições de rede com falha nesta aba.">
+                Checar erros e rede
+              </button>
+              <button class="chip" data-prompt="Liste os principais botões, links e formulários disponíveis nesta tela.">
+                Mapear elementos da tela
+              </button>
+              <button class="chip" data-prompt="Faça uma auditoria rápida de UX e clareza visual desta página usando screenshot.">
+                Auditar UX com screenshot
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="composer-wrap">
+          <div class="context-bar">
+            <label class="context-toggle">
+              <input id="toggle-active-tab" type="checkbox" checked />
+              <span id="active-tab-pill" class="tab-pill">Aba ativa: carregando...</span>
+            </label>
+            <select id="model-select" class="model-select" title="Modelo Antigravity"></select>
+          </div>
+          <div class="composer">
+            <textarea
+              id="prompt-input"
+              rows="2"
+              placeholder="Peça ao Antigravity para ler, clicar, preencher ou analisar esta aba..."
+            ></textarea>
+            <div class="composer-footer">
+              <span class="hint">Enter envia • Shift+Enter quebra linha</span>
+              <button id="btn-send" class="primary-btn">Enviar</button>
+              <button id="btn-stop-chat" class="danger-btn hidden">Parar</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: ACTIVITY -->
+      <section id="view-activity" class="view">
+        <div class="panel-section">
+          <div class="section-header">
+            <h3>Vídeos na aba ativa (<span id="media-count">0</span>)</h3>
+            <button id="btn-refresh-media" class="ghost-btn">Detectar</button>
+          </div>
+          <div id="media-list" class="list-stack">
+            <div class="muted-empty">Clique em "Detectar" após dar play no vídeo para listar streams de rede e HLS.</div>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-header">
+            <h3>Abas conectadas (<span id="tabs-count">0</span>)</h3>
+            <button id="btn-refresh-tabs" class="ghost-btn">Atualizar</button>
+          </div>
+          <div id="tabs-list" class="list-stack"></div>
+        </div>
+
+        <div class="panel-section">
+          <div class="section-header">
+            <h3>Ações recentes do agente</h3>
+          </div>
+          <div id="actions-list" class="list-stack">
+            <div class="muted-empty">Nenhuma ação executada ainda.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB: PERMISSIONS -->
+      <section id="view-permissions" class="view">
+        <div class="panel-section">
+          <h3>Conexão Local & MCP</h3>
+          <label class="field-label" for="input-bridge-url">URL do Bridge local</label>
+          <div class="inline-row">
+            <input id="input-bridge-url" class="text-input" type="text" value="http://127.0.0.1:47821" />
+            <button id="btn-save-bridge" class="ghost-btn">Reconectar</button>
+          </div>
+          <label class="field-label">Endpoint MCP (Streamable HTTP)</label>
+          <div class="inline-row">
+            <input id="input-mcp-url" class="text-input mono" type="text" readonly value="http://127.0.0.1:47821/mcp" />
+            <button id="btn-copy-mcp" class="ghost-btn">Copiar</button>
+          </div>
+        </div>
+
+        <div class="panel-section">
+          <h3>Regras de Segurança</h3>
+          <label class="field-label" for="select-perm-mode">Política de domínios</label>
+          <select id="select-perm-mode" class="text-input">
+            <option value="allow_all">Permitir todos os sites (exceto bloqueados)</option>
+            <option value="allowlist_only">Apenas domínios da Allowlist</option>
+          </select>
+
+          <label class="checkbox-row">
+            <input id="check-allow-js" type="checkbox" checked />
+            <span>Permitir execução de JavaScript (<code>chrome_evaluate_js</code>)</span>
+          </label>
+
+          <div class="section-header compact">
+            <label class="field-label" for="textarea-allowlist">Allowlist (1 domínio por linha)</label>
+            <button id="btn-add-current-allow" class="ghost-btn">+ Domínio atual</button>
+          </div>
+          <textarea id="textarea-allowlist" class="text-area mono" rows="4" placeholder="localhost&#10;*.meusite.com"></textarea>
+
+          <div class="section-header compact">
+            <label class="field-label" for="textarea-denylist">Denylist / Bloqueados (1 domínio por linha)</label>
+            <button id="btn-add-current-deny" class="ghost-btn">+ Bloquear atual</button>
+          </div>
+          <textarea id="textarea-denylist" class="text-area mono" rows="3" placeholder="banco.com.br"></textarea>
+
+          <div class="actions-right">
+            <span id="perm-saved-msg" class="saved-msg"></span>
+            <button id="btn-save-perms" class="primary-btn">Salvar permissões</button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

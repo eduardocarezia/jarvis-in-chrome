@@ -1,0 +1,17 @@
+{
+  "name": "@antigravity-chrome/extension",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@antigravity-chrome/shared": "*"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.314",
+    "esbuild": "^0.25.2",
+    "typescript": "^5.7.3"
+  }
+}
